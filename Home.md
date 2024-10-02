@@ -5,7 +5,7 @@ Welcome to the BestPractices4Pathogenomics wiki!
 * [Day 01 - Introduction(reading)](reading) topic by **达希**
 
 ## Chapter 1: Basic knowledge [方超]
-* [Day 02 - How to start and make pre-configuration ready](Pre-configuration)
+* [Day 02 - How to start and make pre-configuration ready](Introduction)
 * [Day 03 - Bioinformatics methodology](Methodology)
 * [Day 04 - Quality control: Case from publications](QuatlityControl)
 
