@@ -175,3 +175,26 @@ git commit -m 'My work begin' README.md
 git push origin YourName
 ```
 
+Well done! You have now been aware of a git-styled version control workflow.
+
+## 4. Install R and RStudio
+
+### 4.1 Install R
+
+R([The R Project for Statistical Computing](https://www.r-project.org/)) is a programming language and environment commonly used for statistical computing, data analysis, and visualization. It is widely used by statisticians, data miners, and researchers for a variety of tasks involving data manipulation and analysis.   
+Since display images on remote server is often complex and inconvinient, we recommand install it on your local system (laptop).
+
+Find the download page, select a mirror close to your location, and download the proper version of R for your operating system.  
+![WOnload and install R](images/R-download-page.png)
+
+
+### 4.2 Install RStudio
+
+Go Rstudio website ([RStudio](https://www.rstudio.com/products/rstudio/download/)) and download the proper version of RStudio for your operating system.  
+![Rstudio installer](images/Rstudio-installer.png)
+
+### 4.3 Start RStudio
+
+```
+rstudio
+```
