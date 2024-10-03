@@ -22,5 +22,5 @@ Welcome to the BestPractices4Pathogenomics wiki!
 * [Day 10 - XXXX ](XXXX )
 
 # FAQ
-* [Frequently Asked Questions](FAQ.md)
+* [Frequently Asked Questions](FAQ)
 
