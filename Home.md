@@ -2,9 +2,12 @@ Welcome to the BestPractices4Pathogenomics wiki!
 
 # Course content
 
-* Day 01 - Introduction by Dr. Wang, daxi
+* Day 01 - Introduction   
+> by 王达希（Dr. Wang, daxi）
 
-## Chapter 1: Basic knowledge [方超]
+## Chapter 1: Basic knowledge  
+> by 方超 （Dr. Fang, Chao）  
+
 * [Day 02 - Bioinformatics methodology](Methodology)
 * [Day 03 - Data Manipulation and visualization](DataManipulation)
 * [Day 04 - Quality control: Case from publications](QuatlityControl)
