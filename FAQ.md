@@ -16,3 +16,13 @@ In practice, the choice between local and remote processing often depends on the
 
 ## What is the Bastion host?
 A bastion host is a server that acts as a gateway between a private network and the internet. It is used to allow secure access to the private network from the internet.
+
+## Can not access UOMC with error like `add 'HostkeyAlgorithms +ssh-dss'to ~/.ssh/config`
+
+open and edit `~/.ssh/config` file:
+```
+Host uomc
+HostName uomc-worker01.genomics.cn
+HostkeyAlgorithms +ssh-dss
+```
+Then try again
