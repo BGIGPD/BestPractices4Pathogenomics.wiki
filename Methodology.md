@@ -221,7 +221,7 @@ In this demo case, I figure out an easy way for us to do so.
 
 ## 1. login our bastion host and start sftp
 
-![Bastion Host](./images/bastion-host.png)
+![Bastion Host](./images/BastionHost.png)
 
 ## 2. copy the rsa key from Bastion host
 
