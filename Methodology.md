@@ -228,6 +228,18 @@ In this demo case, I figure out an easy way for us to do so.
 Copy the rsa key from Bastion host to your local machine, under `~/.ssh/`.  
 ![filezilla](./images/filezilla.png)
 
+## 3. setup ssh config
+
+Edit `~/.ssh/config`:  
+
+```bash
+Host github.com
+HostName github.com
+IdentityFile ~/.ssh/bot4demo_id_rsa
+```
+
+
+
 ## 3. try git push
 
 Go back to section 3.4 and try again.
