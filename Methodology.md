@@ -250,7 +250,7 @@ git remote set-url origin git@github.com:BGIGPD/BestPractices4Pathogenomics.git
 Go back to section 3.5 and try again.
 
 
-## 5. Learn more about git basic operations
+## 6. Learn more about git basic operations
 
 Read following sections from [Git Book](https://git-scm.com/book/en/v2) and try them out!  
 
