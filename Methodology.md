@@ -238,9 +238,14 @@ HostName github.com
 IdentityFile ~/.ssh/bot4demo_id_rsa
 ```
 
+## 4. make sure we are using the ssh urls as remote:  
+
+```bash
+git remote --set origin git@github.com:BGIGPD/BestPractices4Pathogenomics.git
+```
 
 
-## 4. try git push
+## 5. try git push
 
 Go back to section 3.4 and try again.
 
