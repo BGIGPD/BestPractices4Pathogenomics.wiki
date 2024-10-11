@@ -184,7 +184,7 @@ git add README.md
 git status
 git commit -m 'My work begin' README.md
 ```
-### 3.4 Sync with your remote branch 
+### 3.5 Sync with your remote branch 
 
 ```
 git push origin YourName
@@ -241,13 +241,13 @@ IdentityFile ~/.ssh/bot4demo_id_rsa
 ## 4. make sure we are using the ssh urls as remote:  
 
 ```bash
-git remote --set origin git@github.com:BGIGPD/BestPractices4Pathogenomics.git
+git remote set-url origin git@github.com:BGIGPD/BestPractices4Pathogenomics.git
 ```
 
 
 ## 5. try git push
 
-Go back to section 3.4 and try again.
+Go back to section 3.5 and try again.
 
 
 ## 5. Learn more about git basic operations
