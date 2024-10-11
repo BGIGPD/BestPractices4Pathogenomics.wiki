@@ -240,6 +240,6 @@ IdentityFile ~/.ssh/bot4demo_id_rsa
 
 
 
-## 3. try git push
+## 4. try git push
 
 Go back to section 3.4 and try again.
