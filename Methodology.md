@@ -157,7 +157,7 @@ Then enter this folder:
 cd YourName
 ```
 
-Edit it by using `vi`( it's `vim`):
+Edit it by using `vi`( it's short for `vim`, learn more basic usage [here](https://www.freecodecamp.org/news/vim-beginners-guide/)):
 ```
 vi README.md
 ```
