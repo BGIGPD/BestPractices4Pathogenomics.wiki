@@ -104,8 +104,8 @@ After install conda and activate the base env, `git` should be already installed
 But for the first time using git, you may need configure your author information so we can distinguish your works from others.
 
 ```bash
-git config --add user.name YourName # Replace `YourName` with your own name;
-git config --add user.email YourEmail # Replace `YourEmail` with your own email;
+git config --global --add user.name YourName # Replace `YourName` with your own name;
+git config --global --add user.email YourEmail # Replace `YourEmail` with your own email;
 ```
 
 ### 3.1 Clone this course repository
@@ -150,10 +150,18 @@ Switched to a new branch 'YourName'
 Create a new folder and a README file in it.
 ```
 mkdir YourName
+```
+
+Then enter this folder:
+```
 cd YourName
+```
+
+Edit it by using `vi`( it's `vim`):
+```
 vi README.md
 ```
-Open `README.md`. 
+In vi editor, you should enter 'i' first to enter a `--INSERT--` model.
 
 Add a `markdown` syntax h1-title of "About this project". Write something about your work then save it. Here is an example:
 ```markdown
@@ -161,6 +169,13 @@ Add a `markdown` syntax h1-title of "About this project". Write something about 
 
 This is my work.
 ```
+
+To save your content, type 'ESC' to leave `--INSERT--` mode, then type:
+```
+:wq
+```
+to save and quit vi editor.  Here `w` means `write`(save), `q` means `quit`.
+
 ### 3.4 Commit your work to the repository
 
 ```
