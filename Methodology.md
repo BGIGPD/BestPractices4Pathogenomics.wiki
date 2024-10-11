@@ -243,3 +243,23 @@ IdentityFile ~/.ssh/bot4demo_id_rsa
 ## 4. try git push
 
 Go back to section 3.4 and try again.
+
+
+## 5. Learn more about git basic operations
+
+Read following sections from [Git Book](https://git-scm.com/book/en/v2) and try them out!  
+
+1. Getting Started  
+1.2 [A Short History of Git](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git)  
+1.3 [What is Git?](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)  
+1.4 [The Command Line](https://git-scm.com/book/en/v2/Getting-Started-The-Command-Line)  
+1.5 [Installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)  
+1.6 [First-Time Git Setup](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)  
+1.7 [Getting Help](https://git-scm.com/book/en/v2/Getting-Started-Getting-Help)  
+1.8 [Summary](https://git-scm.com/book/en/v2/Getting-Started-Summary)  
+2. Git Basics
+2.1 [Getting a Git Repository](https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository)  
+2.2 [Recording Changes to the Repository](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository)  
+2.3 [Viewing the Commit History](https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History)  
+2.4 [Undoing Things](https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things)  
+2.5 [Working with Remotes](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes)  
