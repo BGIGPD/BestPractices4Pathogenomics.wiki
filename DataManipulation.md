@@ -33,6 +33,7 @@ Learn more about the R packages which will be used. Those packages are not manda
 - `dplyr` for data manipulation, part of [tidyverse](https://www.tidyverse.org);
 - `readr` for data import, also , part of [tidyverse](https://www.tidyverse.org);
 - `ggplot2` Popular for data visualization and has been a part of the tidyverse since its later founding;
+    - learn more about ggplot2: [https://ggplot2-book.org](https://ggplot2-book.org)
 
 > The tidyverse is a collection of R packages designed for data science. It brings together a cohesive set of functions that share an underlying design philosophy and work together smoothly.  
 https://www.tidyverse.org
