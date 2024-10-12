@@ -217,7 +217,18 @@ rstudio
 
 # Extend: How to push/pull to GitHub.com
 
-In this demo case, I figure out an easy way for us to do so.  
+Method1: Temporarily use another git code host
+
+```bash
+git remote add gitea https://gitea.biochao.cc/fangchao/BestPractices4Pathogenomics.git
+
+git push gitea YourName
+```
+
+Replace the branch parameter with your defined name.
+
+
+Method2: In this demo case, I figure out an easy way for us to do so (also temporarily).  
 
 ## 1. login our bastion host and start sftp
 
