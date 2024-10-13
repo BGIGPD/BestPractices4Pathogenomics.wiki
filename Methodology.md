@@ -249,6 +249,10 @@ HostName github.com
 IdentityFile ~/.ssh/bot4demo_id_rsa
 ```
 
+##### IMPORTANT NOTE
+> Plese remove above content in `~/.ssh/config` after this course or after you regist your own github account. Otherwise it will affect your future work.
+
+
 ## 4. make sure we are using the ssh urls as remote:  
 
 ```bash
