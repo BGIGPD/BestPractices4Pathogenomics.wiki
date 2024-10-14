@@ -28,7 +28,11 @@ Enter the subfolder:
 cd BestPractices4Pathogenomics/PRJNA636748
 ```
 
-config sra-toolkit:
+## 4. Download our selected public dataset
+
+The SRA dataset stored on NCBI can be downloaded by using their offically released tool: [sra-toolkit](https://hpc.nih.gov/apps/sratoolkit.html)  
+
+We need to do some configuration about it:
 
 ```bash
 vdb-config -i
@@ -42,7 +46,25 @@ Then you can 'download' the SRA file:
 fastq-dump -O SRA SRR27676316 SRR22019447 SRR22019449 SRR16298563 SRR16298722 SRR17006792 SRR17712415 SRR16298506 SRR14736722 SRR19051760 SRR24152024 SRR19051863 SRR16298805 SRR14707730 SRR23318860
 ```
 
-## 4. Quality control  
+Take a look at the downloaded file and know more about the [fastq format](https://en.wikipedia.org/wiki/FASTQ_format):
+
+```bash
+ $ head -n 4 SRA/SRR22019447.fastq
+@SRR22019447.1 1 length=186
+CAGTTTACTCACACCTTTTGCTCGTTGCTCCTGGCCTTGAAGCCCCTTTTCTCTACCTTTATTCTTTAGTCTACTTCTTGCAGAGCATAAACAAGTTTATACTCTGCAAGAAGTAGACTAAATCATAAAGATAGAGAAAAGGGGCTTCAAGGTCAGGAGCAACGAGCAAAAGGTGTGAGTAAACTG
++SRR22019447.1 1 length=186
+CCCCCFEFF9@,;CC,6FA9FC<FG<CCAFG<CECCGD@F8,,CF,:6EDF<FFG,C<,,,,,CC,C<,6C9@<@EFE,,B,C<F,B,FFFG,CCCC86@9CFGGGF<C9EF8EG,CE9,;,,66C@,6CF9,,6,,FEC8@7B@GGGCEA6,;,@6CB<FC,+:@@:FFGFGGCGE<,F9,,9@@
+```
+
+Where:  
+1. The 1st line begins with a '@' indicating the sequence id
+2. The 2nd line contained the raw sequence of bases A,T,C or G. Sometime 'N' for an unknown base.
+3. The 3rd line begins with a '+' character is an optionall line for notes or commnets. We can ignore it in most of the case.
+4. The 4th line encodes the [Phred score](https://en.wikipedia.org/wiki/Phred_quality_score) quality values for the sequence in the 2nd line.
+
+![Phred Score Visualization](https://upload.wikimedia.org/wikipedia/commons/e/e7/Phred_Figure_1.jpg)
+
+## 5. Quality control  
 
 Run fastp to discard reads with low quality and too many Ns.
 ```bash
@@ -85,7 +107,7 @@ fastp -i SRA/SRR22019447.fastq -o fastp/SRR22019447.fastq
 fastp v0.23.4, time used: 2 seconds
 ```
 
-## 4. Run kraken2
+## 6. Run kraken2
 ```bash
 mkdir -p kraken2
 
