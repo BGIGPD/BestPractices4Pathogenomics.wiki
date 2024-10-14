@@ -13,12 +13,16 @@ source /home/fangchao/conda_init.sh
 
 By loading this virtual envrionment, you will obtained following tools and packages without installing them:
 
+```bash
+conda activate QC
+```
+
 - [sratoolkit](https://github.com/ncbi/sra-toolkit)
 - [fastp](https://github.com/OpenGene/fastp)
 - [kraken2](https://github.com/DerrickWood/kraken2)
 
 
-## 3. clone our practice repository if you haven't done so
+## 4. clone our practice repository if you haven't done so
 ```bash
 git clone https://github.com/BGIGPD/BestPractices4Pathogenomics.git
 ```
@@ -28,7 +32,7 @@ Enter the subfolder:
 cd BestPractices4Pathogenomics/PRJNA636748
 ```
 
-## 4. Download our selected public dataset
+## 5. Download our selected public dataset
 
 The SRA dataset stored on NCBI can be downloaded by using their offically released tool: [sra-toolkit](https://hpc.nih.gov/apps/sratoolkit.html)  
 
@@ -64,7 +68,7 @@ Where:
 
 ![Phred Score Visualization](https://upload.wikimedia.org/wikipedia/commons/e/e7/Phred_Figure_1.jpg)
 
-## 5. Quality control  
+## 6. Quality control  
 
 Run fastp to discard reads with low quality and too many Ns.
 ```bash
@@ -107,7 +111,7 @@ fastp -i SRA/SRR22019447.fastq -o fastp/SRR22019447.fastq
 fastp v0.23.4, time used: 2 seconds
 ```
 
-## 6. Run kraken2
+## 7. Run kraken2
 ```bash
 mkdir -p kraken2
 
