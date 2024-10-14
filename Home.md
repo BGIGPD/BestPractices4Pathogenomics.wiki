@@ -10,4 +10,4 @@ Welcome to the BestPractices4Pathogenomics wiki!
 
 * [Day 02 - Bioinformatics methodology](Methodology)
 * [Day 03 - Data Manipulation and visualization](DataManipulation)
-* [Day 04 - Quality control: Case from publications](QuatlityControl)
+* [Day 04 - Quality control: Case from publications](QualityControl)
