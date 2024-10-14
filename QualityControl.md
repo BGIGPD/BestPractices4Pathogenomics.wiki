@@ -129,7 +129,19 @@ Loading database information... done.
 
 # Extended reading
 
-## 1. How to create a virtual environment:  
+## 1. How to install conda and create a virtual environment myself?  
+
+Searching conda and find out their website: 
+
+https://docs.anaconda.com/miniconda/
+
+Choose the one fitting your OS and download it. I'll recommend Linux OS.
+
+Then check this [Getting started with conda](https://docs.conda.io/projects/conda/en/stable/user-guide/getting-started.html) page to pracitce the basic usage of conda.
+
+
+How to create the virtual environment we used for today?   
+Do it like this:    
 ```bash
 conda create -n QC -c bioconda fastqc kraken2 sra-tools git megahit
 ```
