@@ -79,6 +79,7 @@ We introduce SeqKit due to its versatility and performance. It offers over 38 su
 
 Learn more about [SeqKit](https://bioinf.shenwei.me/seqkit/).
 
+![seqkit](images/seqkit2.jpg)
 
 ### SeqKit usage practice
 
@@ -215,4 +216,4 @@ The `-a` option will generate all statistics, where the columns mean:
   18. GC(%)     percentage of GC content
 
 
-Learn more about SeqKit: [https://bioinf.shenwei.me/seqkit/](https://bioinf.shenwei.me/seqkit/)
+Practice more usage of SeqKit: [Usage and Examples](https://bioinf.shenwei.me/seqkit/usage/#quick-guide)
