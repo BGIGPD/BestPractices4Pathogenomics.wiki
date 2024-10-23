@@ -13,12 +13,12 @@ Welcome to the BestPractices4Pathogenomics wiki!
 * [Day 02 - Bioinformatics methodology](Methodology)
 * [Day 03 - Data Manipulation and visualization](DataManipulation)
 * [Day 04 - Quality control: Case from publications](QualityControl)
-* Day 05 -  Bioinformatics skills: Basic Linux commands
+* [Day 05 -  Bioinformatics skills: Basic Linux commands](Linuxcommands)
 * [Day 06 - Quality Manipulation: SeqKit for sequence data](LearnSeqkit)
 * [Day 06 - Quality Manipulation: SeqKit tasks for virus](SeqkitTask)
 * Day 07 - Quality control: Read quality control and read assembly
 * Day 08 - Quality control: Reads host removal and rRNA removal
-* Day 09 - Bioinformatics skills: R Basic Commands
+* [Day 09 - Bioinformatics skills: R Basic Commands](R)
 * Day 10 - Quality control: Assembly quality assessment
 
 ## Chapter 2: Virome analysis
