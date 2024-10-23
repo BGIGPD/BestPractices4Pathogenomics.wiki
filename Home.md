@@ -16,8 +16,8 @@ Welcome to the BestPractices4Pathogenomics wiki!
 * [Day 05 -  Bioinformatics skills: Basic Linux commands](Linuxcommands)
 * [Day 06 - Quality Manipulation: SeqKit for sequence data](LearnSeqkit)
 * [Day 06 - Quality Manipulation: SeqKit tasks for virus](SeqkitTask)
-* Day 07 - Quality control: Read quality control and read assembly
-* Day 08 - Quality control: Reads host removal and rRNA removal
+* [Day 07 - Quality control: Read quality control and read assembly](Readqualitycontrolandreadassembly)
+* [Day 08 - Quality control: Reads host removal and rRNA removal](HostReadsandrRNAReadsRemoval)
 * [Day 09 - Bioinformatics skills: R Basic Commands](R)
 * Day 10 - Quality control: Assembly quality assessment
 
