@@ -159,7 +159,7 @@ getorf -sequence workshop_assembled_demo_gt1k.fna -outseq workshop_assembled_dem
 #### Step 1.2 Using HMMsearch to search those ORF translates onto RdRp profiles to find markerprotein
 
 ```bash
-hmmsearch --cpu 20 --noali -o /dev/null --tblout hmmsearch.tblout --E 1e-5 /home/renzirui/database/RdRp_profiles/RdRp_HMM_profile_CLUSTALO.db workshop_assembled_demo_gt1k.orfs.faa
+hmmsearch --cpu 20 --noali -o /dev/null --tblout hmmsearch.tblout -E 1e-5 /home/renzirui/database/RdRp_profiles/RdRp_HMM_profile_CLUSTALO.db workshop_assembled_demo_gt1k.orfs.faa
 ```
 
 #### Step 1.3 Fetch the sequence ID with those significant hit to RdRp profiles
