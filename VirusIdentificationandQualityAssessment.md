@@ -68,9 +68,9 @@ conda install -c bioconda -c conda-forge seqkit emboss
 
 **[ Downloaded, SKIP TODAY ]** If you install using `conda` or `pip` you will need to download the database:
 
-         ```bash
-         checkv download_database ./
-         ```
+```bash
+checkv download_database ./
+```
 
 #### Configure the database of CheckV
 
