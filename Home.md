@@ -24,5 +24,6 @@ Welcome to the BestPractices4Pathogenomics wiki!
 ## Chapter 2: Virome analysis
 
 * [Day 11 - Virus Identification & Viral genome quality assessment](VirusIdentificationAndQualityAssessment)
+* [Day 12 - Consensus Sequence Generation for Virus Genome using Alignment-based Methods](VirusGenomeConsensus)
 
 ## Chapter 3:Parasite and mosquito population analysis
