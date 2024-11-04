@@ -35,7 +35,7 @@ This workflow requires the installation of several bioinformatics tools and the 
 First, we'll install all the necessary bioinformatics tools using Conda.
 
 ```bash
-conda install mafft trimal iqtree blast sekit -c bioconda -c conda-forge
+conda install mafft trimal iqtree blast seqkit -c bioconda -c conda-forge
 ```
 
 ### 0.2. Download Betacoronaviruses background genome Data
@@ -127,5 +127,6 @@ Construct a phylogenetic tree using IQ-TREE.
 If you learn more information about iqtree , you can look at [iqtree website](http://www.iqtree.org/doc/Tutorial) .
 
 ```bash
+mkdir iqtree 
 iqtree -s extracted_sequences_aln_trimal.fasta --prefix ./iqtree/betacoronaviruses -T 4 --mem 3G --ufboot 1000 --boot-trees
 ```
