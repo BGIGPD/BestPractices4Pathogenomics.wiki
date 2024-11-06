@@ -16,16 +16,6 @@ While this article went deep into the genomic diversity analysis, it barely addr
 -   Understand Virus coverage and abundance profile
 -   Understand and calculate the ecological diversities
 
-
-# Sample information
-
-```{r}
-metadata.df <- read_excel("./40168_2024_1782_MOESM1_ESM.xlsx",sheet="S1")
-
-# Individual counts by host and sample type.
-table(metadata.df$Sample_Type,metadata.df$Host_Category)
-```
-
 # Technical workflow
 
 How we obtained the virus identification as well as quantification profile?
@@ -51,8 +41,13 @@ Alpha diversity refers to the diversity within a specific community or ecosystem
 
 The Shannon index is a widely used measure of diversity that takes into account both species richness and evenness. It is based on information theory and is sensitive to the presence of rare species.
 
-**Formula:**\
-$$ H' = -\sum_{i=1}^{s} p_i \ln(p_i) $$ where $s$ is the number of species, and $p_i$ is the proportion of individuals in the $i$-th species.
+**Formula:**  
+
+$$ 
+H' = -\sum_{i=1}^{s} p_i \ln(p_i) 
+$$ 
+
+where $s$ is the number of species, and $p_i$ is the proportion of individuals in the $i$-th species.
 
 > -   High values indicate high diversity.
 > -   It is sensitive to evenness, so a community with many rare species will have a higher Shannon index than one with a few dominant species.
@@ -62,8 +57,13 @@ $$ H' = -\sum_{i=1}^{s} p_i \ln(p_i) $$ where $s$ is the number of species, and 
 
 The Simpson index measures the probability that two individuals randomly selected from the community will belong to the same species. It is sensitive to the abundance of the most common species.
 
-**Formula:**\
-$$ D = \sum_{i=1}^{s} p_i^2 $$ where $p_i$ is the proportion of individuals in the $i$-th species.
+**Formula:**  
+
+$$
+D = \sum_{i=1}^{s} p_i^2 
+$$
+
+where $p_i$ is the proportion of individuals in the $i$-th species.
 
 > -   Values range from 0 (no diversity) to 1 (no richness).
 > -   A high value indicates low diversity, as it suggests a high probability of drawing two individuals from the same species.
@@ -73,8 +73,13 @@ $$ D = \sum_{i=1}^{s} p_i^2 $$ where $p_i$ is the proportion of individuals in t
 
 The inverse Simpson index, also known as the Gini-Simpson index, is the reciprocal of the Simpson index. It is used to express diversity in a way that is more intuitive, with higher values indicating greater diversity.
 
-**Formula:**\
-$$ Q = \frac{1}{D} = \sum_{i=1}^{s} \frac{1}{p_i} $$ where $p_i$ is the proportion of individuals in the $i$-th species.
+**Formula:**  
+
+$$
+Q = \frac{1}{D} = \sum_{i=1}^{s} \frac{1}{p_i}
+$$ 
+
+where $p_i$ is the proportion of individuals in the $i$-th species.
 
 > -   Values range from 1 (no diversity) to infinity (maximum diversity).
 > -   It is the inverse of the Simpson index, so a higher value indicates greater diversity.
@@ -90,7 +95,11 @@ Richness is a component of alpha diversity that measures the number of different
 
 Evenness is another component of alpha diversity that describes how evenly the individuals are distributed among the different species in a community. A community with high evenness has a more equal distribution of individuals among species, whereas a community with low evenness has a few dominant species and many rare species. Evenness can be calculated using the formula:
 
-$$E = (H' / Hmax)$$where H' is the diversity index (like the Shannon index) and Hmax is the maximum possible value of H'.
+$$
+E = (H' / Hmax)
+$$
+
+where H' is the diversity index (like the Shannon index) and Hmax is the maximum possible value of H'.
 
 **Beta Diversity (β-diversity)**.
 
@@ -98,7 +107,7 @@ Beta diversity, also known as true diversity or gamma-alpha difference, measures
 
 Beta diversity can be thought of as the rate at which species change from one area to another. It is often calculated as the difference between gamma diversity (the total species diversity in a landscape) and alpha diversity.
 
-Beta diversity reflects the similarity of viral taxonomic diversity among different samples/ regions, with smaller distance values indicating a higher degree of similarity. Therefore, it is essentially a distance matrix. For details on different distance algorithms, you can find their formulas by typing \`?vegdist\` in the console.
+Beta diversity reflects the similarity of viral taxonomic diversity among different samples/ regions, with smaller distance values indicating a higher degree of similarity. Therefore, it is essentially a distance matrix. For details on different distance algorithms, you can find their formulas by typing `?vegdist` in the console.
 
 
 # Task  
