@@ -4,11 +4,7 @@ Welcome to the BestPractices4Pathogenomics wiki!
 
 * Day 01 - Introduction
 
-> by 王达希（Dr. Wang, daxi）
-
 ## Chapter 1: Basic knowledge
-
-> by 方超 （Dr. Fang, Chao）
 
 * [Day 02 - Bioinformatics methodology](Methodology)
 * [Day 03 - Data Manipulation and visualization](DataManipulation)
@@ -26,6 +22,8 @@ Welcome to the BestPractices4Pathogenomics wiki!
 * [Day 11 - Virus Identification & Viral genome quality assessment](VirusIdentificationAndQualityAssessment)
 * [Day 12 - Consensus Sequence Generation for Virus Genome using Alignment-based Methods](VirusGenomeConsensus)
 * [Day 13 - Homologous Virus Sequence Search and Multiple Sequence Alignment](HomologousVirusSequenceSearchandMultipleSequenceAlignment)
-* Day 14 - Construction of evolutionary tree
+* [Day 14 - Construction of evolutionary tree](Constructionofevolutionarytree)
+* [Day 15 -  Virus recombination](Virusrecombination)
+* Day 16 -  Part 1. [Virus genes annotation](VirusGenesAnnotation) | Part 2. [Virus diversity](VirusDiversity)
 
 ## Chapter 3:Parasite and mosquito population analysis
