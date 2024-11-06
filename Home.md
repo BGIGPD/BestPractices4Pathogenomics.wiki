@@ -25,5 +25,6 @@ Welcome to the BestPractices4Pathogenomics wiki!
 * [Day 14 - Construction of evolutionary tree](Constructionofevolutionarytree)
 * [Day 15 -  Virus recombination](Virusrecombination)
 * Day 16 -  Part 1. [Virus genes annotation](VirusGenesAnnotation) | Part 2. [Virus diversity](VirusDiversity)
+* [Day 17 - ZHL.test](zhl.test)
 
 ## Chapter 3:Parasite and mosquito population analysis
