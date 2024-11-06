@@ -43,7 +43,7 @@ Cenote-Taker3 and its build-in databases
 
 Winscp （for windows）/FileZilla （for Mac）
 
-Geneious （Download from：https://www.geneious.com/updates）
+Geneious （Download from：https://www.geneious.com/updates ）
 
 ## Steps
 
