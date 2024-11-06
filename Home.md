@@ -28,5 +28,6 @@ Welcome to the BestPractices4Pathogenomics wiki!
 * [Day 13 - Homologous Virus Sequence Search and Multiple Sequence Alignment](HomologousVirusSequenceSearchandMultipleSequenceAlignment)
 * [Day 14 - Construction of evolutionary tree](Constructionofevolutionarytree)
 * [Day 15 -  Virus recombination](Virusrecombination)
+* [Day 16 -  Virus diversity](VirusDiversity)
 
 ## Chapter 3:Parasite and mosquito population analysis
