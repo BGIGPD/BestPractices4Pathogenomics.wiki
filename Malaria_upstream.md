@@ -75,7 +75,7 @@ Below is a specific workflow for analyzing Plasmodium falciparum genome data, fo
 2. **Indexing the Reference Genome**: Before alignment, the reference genome must be **indexed** using BWA.
 
    ```
-   bwa index Pf3D7_genomic.fna.gz
+   bwa index reference/Pf3D7_genomic.fna.gz
    ```
 
 3. **（Not Necessary)** **FastQC Quality Assessment**: Use FastQC to **assess the quality** of the raw sequencing reads.
