@@ -46,6 +46,14 @@ Below is a specific workflow for analyzing Plasmodium falciparum genome data, fo
    cd ~/workshop_WGS_upstream
    ```
 
+   0.3. Make symlinks of today's sequencing data
+
+   ```bash
+   mkdir dataset
+   ln -s /home/renzirui/dataset/SRR629180_fastq/SRR629180_1.fastq.gz dataset/
+   ln -s /home/renzirui/dataset/SRR629180_fastq/SRR629180_1.fastq.gz dataset/
+   ```
+
 1. **Select & Download Reference Genome**: Select and Download the reference genome for Plasmodium falciparum.
 
    1.1. **Select**: Learn how to find the reference genome for a specific species on <a href=https://www.ncbi.nlm.nih.gov/>NCBI</a>
