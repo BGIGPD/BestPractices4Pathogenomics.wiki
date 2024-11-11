@@ -123,7 +123,7 @@ Below is a specific workflow for analyzing Plasmodium falciparum genome data, fo
 
      ```bash
      samtools stats SRR629180_sorted.bam > alignment_stats.txt
-     grep ^SN | cut -f 2- alignment_stats.txt # Grep basic summary statistics info
+     grep ^SN alignment_stats.txt | cut -f 2-  # Grep basic summary statistics info
      ```
 
      This command generates a report with general information about the alignment, such as total reads, mapped reads, and other metrics.
