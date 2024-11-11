@@ -27,3 +27,5 @@ Welcome to the BestPractices4Pathogenomics wiki!
 * Day 16 -  Part 1. [Virus genes annotation](VirusGenesAnnotation) | Part 2. [Virus diversity](VirusDiversity)
 
 ## Chapter 3:Parasite and mosquito population analysis
+
+- [Day 17 -  Intro & Malaria WGS upstream analysis](Malaria_upstream)
