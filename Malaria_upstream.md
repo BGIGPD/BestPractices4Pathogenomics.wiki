@@ -51,7 +51,7 @@ Below is a specific workflow for analyzing Plasmodium falciparum genome data, fo
    ```bash
    mkdir dataset
    ln -s /home/renzirui/dataset/SRR629180_fastq/SRR629180_1.fastq.gz dataset/
-   ln -s /home/renzirui/dataset/SRR629180_fastq/SRR629180_1.fastq.gz dataset/
+   ln -s /home/renzirui/dataset/SRR629180_fastq/SRR629180_2.fastq.gz dataset/
    ```
 
 1. **Select & Download Reference Genome**: Select and Download the reference genome for Plasmodium falciparum.
