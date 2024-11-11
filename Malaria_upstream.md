@@ -24,6 +24,8 @@ Through this workflow, we can derive meaningful biological conclusions from raw 
 
 ### Upstream Bioinformatics Workflow for Plasmodium falciparum Analysis
 
+![WGS_pipeline](images/WGS_pipeline.png)
+
 Below is a specific workflow for analyzing Plasmodium falciparum genome data, focusing on quality control, alignment, and variant calling (using chromosome 1 for instance)
 
 0. **Analysis Environment Configuration**: 
