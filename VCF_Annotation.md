@@ -60,7 +60,7 @@ GTF 2.2 files are supported by SnpEff (e.g. ENSEMBL releases genome annotations 
 
    ```bash
    # Get annotation files
-   https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/002/765/GCF_000002765.6_GCA_000002765/GCF_000002765.6_GCA_000002765_genomic.gtf.gz
+   wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/002/765/GCF_000002765.6_GCA_000002765/GCF_000002765.6_GCA_000002765_genomic.gtf.gz
    # Uncompress and rename it 
    gzip -dc GCF_000002765.6_GCA_000002765_genomic.gtf.gz > genes.gtf
    ```
