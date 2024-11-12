@@ -35,7 +35,7 @@ ln -s ~/workshop_WGS_upstream/VCF_filtering/Pf7_practice_chr1.filtered.snps.vcf 
 #### 3. Convert VCF to TAB Format
 
 ```
-cat Pf7_practice_chr1.filtered.snps.vcf | vcf-to-tab > Pf7_practice_chr1.filtered.snps.vcf.tab
+cat Pf7_practice_chr1.filtered.snps.vcf | /home/renzirui/micromamba/envs/WGS_analysis/bin/vcf-to-tab > Pf7_practice_chr1.filtered.snps.vcf.tab
 ```
 
 #### 4. Using custom perl script to convert the tab format into SNP alignment FASTA
