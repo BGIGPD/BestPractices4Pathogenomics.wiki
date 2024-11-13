@@ -31,3 +31,5 @@ Welcome to the BestPractices4Pathogenomics wiki!
 - [Day 17 -  Intro & Malaria WGS upstream analysis](Malaria_upstream)
 
 * Day 18 -  Part 1. [VCF annotation](VCF_Annotation) | Part 2. [VCF Manipulation & Filtering](VCF_Manipulation_Filtering) | Part 3. [SNP Phylogeny Construction](SNP_Phylo)
+
+* [Day 19 -  Population structure (PCA,admixture,Fst)](population_structure.wiki)
