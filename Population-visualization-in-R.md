@@ -215,6 +215,7 @@ The structure plot visualizes individual sample admixture proportions by site, u
 # Combine map and structure plot in a grid layout
 grid.arrange(map, structure_barplot, nrow = 2, heights = c(3,1))
 ```
+![grid](https://github.com/user-attachments/assets/879d5f54-f839-424a-b3ae-39edc14fc665)
 
 This final step combines the map and structure plots, placing them in a 2-row layout with proportions set to emphasize the map.
 
