@@ -377,5 +377,6 @@ sort -k5 -r popa_vs_popb_FST_window.windowed.weir.fst |less -S
 awk 'NR==1 || $5 > 0.2' popa_vs_popb_FST_window.windowed.weir.fst > highWeightedFst.list
 ## NR==1 retain the header   
 ## $5 >0.2 filters the fifth column, i.e. the WEIGHTED_FST, for values greather than 0.2 
-awk 'NR==1 || $6 > 0.1' popa_vs_popb_FST_window.windowed.weir.fst > highMeanFst.list 
+awk 'NR==1 || $6 > 0.1' popa_vs_popb_FST_window.windowed.weir.fst > highMeanFst.list
+## $6 >0.1 filters the sixth column, i.e. the MEAN_FST, for values greather than 0.1 
 ```
