@@ -33,7 +33,7 @@ cd IR_mos
 
 Alternatively, you can copy the file from my directory:
 ```bash
-cp /home/liuji/home/liuji/IR/IR_mosq ./
+cp /home/liuji/home/liuji/IR/IR_mosq/FastD_v1.0_linux.tar.gz ./
 tar -xzvf FastD_v1.0_linux.tar.gz
 ```
 
