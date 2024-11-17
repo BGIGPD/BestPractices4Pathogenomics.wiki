@@ -6,8 +6,12 @@ This course will guide you through detecting resistance genes in mosquitoes. Wit
 **FastD** is a comprehensive platform to analyze insecticide resistance through two main mechanisms:
 1. **FastD_TR** detects target-site mutations associated with insecticide resistance from RNA-Seq data.
    - Target genes include: `AChE, VGSC, RyR, nAChR`
+![image](https://github.com/user-attachments/assets/dd770dfb-49e7-4b77-a140-ad79123bc98a)
+
 2. **FastD_MR** detects overexpressed detoxification genes associated with insecticide resistance.
    - Target genes include: `P450, GST, CCE`
+![image](https://github.com/user-attachments/assets/beab84b7-1d17-4058-b134-f8b122888819)
+
 
 ![image](https://github.com/user-attachments/assets/e9687c42-ccc1-468a-badc-cc881e560b2a)
 
@@ -214,9 +218,10 @@ In the output directory:
 
 For this exercise, you will use the **FastD_MR.pl** tool to detect overexpressed genes related to insecticide resistance, such as **P450**, **GST**, and **CCE**. You will be working with a sam file named `19BJYW1818.sam`. The task is to identify mutations in resistance genes and analyze the overexpression data.
 
-- **Data to Use**: `19BJYW1818.sam` (VCF file with sample mutation data)
+- **Data to Use**: `19BJYW1818.sam` 
 - **Genes of Interest**: P450, GST, CCE
 
+Note that FASTD_MR is used differently from FastD_TR, and remember to return to foreword understanding
 ---
 
 ### 2. **Malaria Resistance Gene Detection**: Python Script Exercise
@@ -228,7 +233,7 @@ In this exercise, you will use the Python script `fetch_IR.py` to compare a VCF 
   - `snp_marker.xlsx` (Excel file containing mutation sites and gene information)
   
 The script will output CSV files with mutation details for the relevant genes in the sample.
-
+The result of FastD_MR lists the detoxifying enzyme genes which are selected to be the potential resistance causal genes.
 ---
 
 These exercises will allow you to practice identifying resistance mutations in malaria samples using both the **FastD_MR.pl** tool and the **Python script**. The exercises will help you understand the mutation sites, gene names, and the amino acid changes related to resistance.
