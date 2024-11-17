@@ -1,6 +1,3 @@
-Here's the markdown tutorial with a clear structure and code outputs in code blocks:
-
----
 
 # Introduction
 
