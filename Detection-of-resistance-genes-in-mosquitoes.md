@@ -1,4 +1,4 @@
-
+# 一、Detection of resistance genes in mosquitoes
 # Introduction
 
 This course will guide you through detecting resistance genes in mosquitoes. With extensive insecticide use, mosquitoes are developing resistance to common treatments. By identifying and analyzing key resistance genes (such as P450, AChE, and VGSC), we can assess resistance levels in mosquito populations and improve control strategies. This course will introduce the detection workflow and relevant tools, helping you gain essential skills for resistance gene detection in mosquitoes.
@@ -110,4 +110,126 @@ FastD generates results in the following folders:
 3. **Mutation_visualization**: Provides visualizations of mutation distributions or proportions across samples.
 
 *Note*: The software may not generate data in the `Mutation_visualization` folder, but the results in the first two folders are the most essential.
+
+# 二、Detection of drug resistance genes in plasmodium
+
+## Introduction
+
+In this tutorial, I will show you how to use a Python script to compare the VCF file with an Excel file that contains mutation site information for malaria resistance genes. The goal is to extract the resistance-related genes present in the samples. This script helps identify resistance mutations and provides detailed information about the mutation sites, gene names, and amino acid changes.
+
+---
+
+## Prerequisites
+
+To run this script, ensure the following prerequisites are in place:
+
+- **Python environment**: Python 3.7 or higher is recommended.
+- **Required Python libraries**:
+  - `pandas`: for reading and processing Excel files
+  - `openpyxl`: for reading `.xlsx` files
+
+### Installing Required Libraries
+
+You can install the necessary libraries using the following commands:
+
+```bash
+conda create -n mq
+conda activate mq
+pip install pandas openpyxl
+```
+
+---
+
+## Setting Up Your Working Directory
+
+1. Create and navigate to your working directory:
+
+```bash
+mkdir ~/IR_mala
+cd ~/IR_mala
+```
+
+2. Copy the necessary files into your working directory:
+
+```bash
+cp /home/liuji/IR/IR_mala/fetch_IR.py ./
+cp /home/liuji/IR/IR_mala/test1_pf.vcf.gz ./
+cp /home/liuji/IR/IR_mala/snp_marker.xlsx ./
+```
+
+3. Unzip the VCF file:
+
+```bash
+gunzip test1_pf.vcf.gz
+```
+
+---
+
+## Running the Script
+
+Once the files are in place, run the Python script to compare the VCF file with the Excel mutation data. Use the following command:
+
+```bash
+python fetch_IR.py test1_pf.vcf snp_marker.xlsx result1
+```
+
+This command will execute the script with the `snp_marker.xlsx` file as input and output the results in a folder named `result`.
+
+---
+
+## Output Structure
+
+The output will be structured in the following way:
+
+```
+result/
+│
+├── sample_1_result/              # Folder for each sample's results
+│   ├── GeneA/                    # Folder for GeneA
+│   │   └── GeneA_mutations.csv   # CSV file containing mutations of GeneA
+│   ├── GeneB/                    # Folder for GeneB
+│   │   └── GeneB_mutations.csv   # CSV file containing mutations of GeneB
+│   └── ...
+│
+├── sample_2_result/              # Folder for another sample's results
+│   ├── GeneA/                    # Folder for GeneA
+│   │   └── GeneA_mutations.csv   # CSV file containing mutations of GeneA
+│   ├── GeneB/                    # Folder for GeneB
+│   │   └── GeneB_mutations.csv   # CSV file containing mutations of GeneB
+│   └── ...
+│
+└── ...
+```
+
+In the output directory:
+
+- Each sample's result will be stored in its own folder (e.g., `sample_1_result`).
+- Inside each sample folder, there will be separate folders for each gene (e.g., `GeneA`).
+- Each gene folder will contain a CSV file (e.g., `GeneA_mutations.csv`) with detailed mutation information.
+
+---
+## Exercise Section
+
+### 1. **FastD Exercise**: Detect Overexpressed Genes
+
+For this exercise, you will use the **FastD_MR.pl** tool to detect overexpressed genes related to insecticide resistance, such as **P450**, **GST**, and **CCE**. You will be working with a sam file named `19BJYW1818.sam`. The task is to identify mutations in resistance genes and analyze the overexpression data.
+
+- **Data to Use**: `19BJYW1818.sam` (VCF file with sample mutation data)
+- **Genes of Interest**: P450, GST, CCE
+
+---
+
+### 2. **Malaria Resistance Gene Detection**: Python Script Exercise
+
+In this exercise, you will use the Python script `fetch_IR.py` to compare a VCF file (`test2_pf.vcf.gz`) with mutation site information stored in the `snp_marker.xlsx` file. The goal is to extract and analyze the resistance-related genes present in the sample.
+
+- **Data to Use**: 
+  - `test2_pf.vcf.gz` (VCF file with sample mutation data)
+  - `snp_marker.xlsx` (Excel file containing mutation sites and gene information)
+  
+The script will output CSV files with mutation details for the relevant genes in the sample.
+
+---
+
+These exercises will allow you to practice identifying resistance mutations in malaria samples using both the **FastD_MR.pl** tool and the **Python script**. The exercises will help you understand the mutation sites, gene names, and the amino acid changes related to resistance.
 
