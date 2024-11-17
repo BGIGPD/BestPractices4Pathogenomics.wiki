@@ -34,4 +34,4 @@ Welcome to the BestPractices4Pathogenomics wiki!
 
 * [Day 19 -  Population structure (PCA, admixture, Fst)](population_structure.wiki)
 * [Day 20 -  Population visualization in R](Population-visualization-in-R)
-* [Day 21 -  Detection of insecticide‐resistant genes in mosquitoes and malaria](Detection of insecticide‐resistant genes in mosquitoes and malaria)
+* [Day 21 -  Detection of insecticide‐resistant genes in mosquitoes and malaria](Detection-of-insecticide‐resistant-genes-in-mosquitoes-and-malaria)
