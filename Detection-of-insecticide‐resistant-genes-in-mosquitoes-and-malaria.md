@@ -221,6 +221,8 @@ For this exercise, you will use the **FastD_MR.pl** tool to detect overexpressed
 - **Data to Use**: `19BJYW1818.sam` 
 - **Genes of Interest**: P450, GST, CCE
 
+### 
+
 Note that FASTD_MR is used differently from FastD_TR, and remember to return to foreword understanding
 ---
 
@@ -231,7 +233,6 @@ In this exercise, you will use the Python script `fetch_IR.py` to compare a VCF 
 - **Data to Use**: 
   - `test2_pf.vcf.gz` (VCF file with sample mutation data)
   - `snp_marker.xlsx` (Excel file containing mutation sites and gene information)
-  
 The script will output CSV files with mutation details for the relevant genes in the sample.
 The result of FastD_MR lists the detoxifying enzyme genes which are selected to be the potential resistance causal genes.
 ---
