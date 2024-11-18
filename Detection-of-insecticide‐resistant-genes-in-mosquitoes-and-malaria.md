@@ -142,8 +142,8 @@ To run this script, ensure the following prerequisites are in place:
 You can install the necessary libraries using the following commands:
 
 ```bash
-conda create -n mq
-conda activate mq
+conda create -n malaria
+conda activate malaria
 pip install pandas openpyxl
 ```
 
