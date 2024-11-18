@@ -74,6 +74,7 @@ R
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 BiocManager::install("DESeq2")
+#Here a number will pop up to select the mirror source, here we select 18
 install.packages("ggplot2")
 install.packages("ggseqlogo")
 ```
