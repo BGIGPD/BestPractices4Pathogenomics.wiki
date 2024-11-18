@@ -51,10 +51,12 @@ source ~/miniconda3/bin/activate
 
 1. **Create a Conda Environment:**
    ```bash
+   conda config --show channels#if you have these three channels,you don't run conda config -add *
    conda config --add channels conda-forge
    conda config --add channels bioconda
    conda config --add channels defaults
-   conda create -n mq -c conda-forge r-base
+
+   conda create -n mq -c conda-forge r-base#if you have these three channels,just start to run this command
    conda activate mq
    ```
 
