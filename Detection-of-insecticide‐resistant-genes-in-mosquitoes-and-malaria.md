@@ -243,4 +243,5 @@ The result of FastD_MR lists the detoxifying enzyme genes which are selected to 
 ---
 
 These exercises will allow you to practice identifying resistance mutations in malaria samples using both the **FastD_MR.pl** tool and the **Python script**. The exercises will help you understand the mutation sites, gene names, and the amino acid changes related to resistance.
-
+# If you want to download the example, you can click the link
+[data](https://github.com/BGIGPD/BestPractices4Pathogenomics/tree/main/Detection%20of%20insecticide%E2%80%90resistant%20genes%20in%20mosquitoes%20and%20malaria/data)
