@@ -37,3 +37,4 @@ Welcome to the BestPractices4Pathogenomics wiki!
 * [Day 21 -  Detection of insecticide‐resistant genes in mosquitoes and malaria](Detection-of-insecticide‐resistant-genes-in-mosquitoes-and-malaria)
 
 ## Practice
+[population‐analysis‐in‐malaria](population‐analysis‐in‐malaria)
