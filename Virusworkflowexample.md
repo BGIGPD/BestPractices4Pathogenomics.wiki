@@ -7,7 +7,7 @@ Africa is recognized as a major hotspot for zoonotic emerging diseases. With its
 ## Data Introduction
 
 In this study, we analyzed 30 metatranscriptome sequencing datasets from Kenyan bats to identify relatives of human coronaviruses and to explore their recombination history.
-
+data path: /home/shipeibo/data
 ## Methodology
 
 ### 1. Filtering
@@ -189,7 +189,9 @@ Gene recombination is an important mechanism in the evolution of viruses, allowi
 
 1. Group and align sequences. It is recommended to use unique names for different reference sequence groups to facilitate automatic grouping by Simplot.
 2. Save the alignment as a `.fasta` file.
-
+```bash
+mafft --auto extracted_sequences.fasta > extracted_sequences_aln.fasta
+```
 #### Step 6.2: Running Simplot
 
 1. Launch Simplot and open SeqPage. Click on "File" -> "Open" and select the saved `.fasta` file. All sequences will be selected by default.
@@ -209,77 +211,3 @@ Simplot can save plots directly as BMP images or metafiles, but the resolution m
 1. Click on "File" -> "Save Chart Values as CSV" to export the data as a CSV file.
 2. Open the CSV file in Excel, select the data, and insert a line chart to further beautify the plot.
 
-### [7. Viral Quantitative Diversity Analysis](VirusDiversity)
-
-#### Step 7.1:  Virus Database Creation
-
-```bash
-bowtie2-build  vertebrate_assoc_viruses.fna ./vertebrate_assoc_viruses
-```
-
-#### Step 7.2:  Calculate Coverage
-
-```bash
-bowtie2 -x  ./vertebrate_assoc_viruses -1 ./sample_test.cleanreads.1.fq.gz -2 ./sample_test.cleanreads.2.fq.gz -p 2 --very-sensitive-local | perl -ne 'if(/^\@/){print;}else{@a=split /\s+/;if(@m = \$a[5]=~/(\d+)\M/g){\$m=0;foreach (@m){\$m += \$_;} if(\$m<89){next;}};if (/AS:i:(\d+)\s+.*NM:i:(\d+)/){if ((\$1>100)&&(\$2<10)){print;}}}' |samtools view -bS -F 4 |samtools sort -@ 4 -o sample_test.mapped.sorted.bam 
-samtools coverage --ff UNMAP,SECONDARY,QCFAIL,DUP -H  sample_test.mapped.sorted.bam | sed 's/^/'"sample_test "'\t/g' > sample_test.samtools.coverage
-
-```
-
-#### Step 7.3 :Calculate Sample reads
-
-```bash
-seqkit stats sample_test.cleanreads.*.fq.gz
-```
-
-#### Step 7.4 :Calculate virus relative abundance of samples
-
-```python
-import pandas as pd
-
-# Read the sample_read.txt file
-sample_df = pd.read_csv('cleanreads.txt', sep='\t', header=None, names=['Sample Name', 'Read Total'])
-
-df = pd.read_csv('Sample_Virus_read_sum.csv', index_col=0)
-
-df = df.merge(sample_df, on='Sample Name')
-df['RPM'] = df['Reads Matched'] * 1000000 / df['Read Total']
-df_filtered = pd.DataFrame({
-    'Sample Name': df['Sample Name'],
-    'Vius name': df['virus Name'],
-    'RPM': df['RPM']
-})
-
-df_pivot = df_filtered.pivot(index='Virus Name', columns='Sample Name', values='RPM')
-df_pivot.fillna(0, inplace=True)
-df_pivot.to_csv('RPM.csv')
-```
-
-#### Step 7.5 :[Calculate alpha/beta diversity index](VirusDiversity)
-
-```r
-library(vegan)
-library(EnvStats)
-library(ggpubr)
-library(ggplot2)
-
-data <-read.csv("./RPM.csv",row.names = 1)
-shannon_indices <- data.frame(diversity(data,index = "shannon"))
-shannon_indices$sample <- rownames(shannon_indices)
-
-colnames(shannon_indice)[1] <- "Shannon_index"
-plot_data=shannon_indice
-
-ggplot(plot_data, aes( y = Shannon_index)) + 
-  geom_boxplot() +
-  geom_jitter(width = 0.2, height = 0, alpha = 0.5)+
-  scale_fill_brewer(palette = "Pastel2",direction = -1)+
-  stat_n_text()+
-  labs( y = "Diversity_shannon",title = "Alphla diversity of the Virus")+theme_bw()+
-  theme(
-    panel.grid.major = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.text = element_text(size = 12),
-    axis.title = element_text(size = 14),  
-    plot.title = element_text(size = 14, hjust = 0.5)  
-  )
-```
