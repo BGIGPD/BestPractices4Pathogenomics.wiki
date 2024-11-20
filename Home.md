@@ -37,5 +37,5 @@ Welcome to the BestPractices4Pathogenomics wiki!
 
 ## Practice
 
-[population‐analysis‐in‐malaria](population‐analysis‐in‐malaria)
-[example of Virus workflow](Virusworkflowexample)
+* [population‐analysis‐in‐malaria](population‐analysis‐in‐malaria)
+* [example of Virus workflow](Virusworkflowexample)
