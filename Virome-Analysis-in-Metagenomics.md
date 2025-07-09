@@ -22,8 +22,10 @@
 
 1. 克隆项目仓库
 ```bash
-git clone https://github.com/AnantharamanLab/ViWrap
+git clone https://github.com/BGIGPD/ViWrap.git
 ```
+由于官方版本在安装部署过程中存在一些bug，且尚未审阅通过我的修复版本，建议临时使用上述仓库使用。
+
 2. 进入仓库
 ```bash
 cd ViWrap
