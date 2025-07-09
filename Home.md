@@ -39,3 +39,7 @@ Welcome to the BestPractices4Pathogenomics wiki!
 
 * [population‐analysis‐in‐malaria](population‐analysis‐in‐malaria)
 * [example of Virus workflow](Virusworkflowexample)
+
+# Special Topic
+
+* [Learn Metagenomic Virome Analysis from ViWrap](Virome-Analysis-in-Metagenomics)
