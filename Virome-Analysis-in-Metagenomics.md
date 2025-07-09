@@ -1,0 +1,99 @@
+# Virome Analysis in Metagenomics - Learn from ViWrap
+
+# 专题介绍  
+在微生物学研究中，宏基因组学技术为探索复杂微生物群落的组成与功能提供了强大的工具。而病毒组作为微生物群落的重要组成部分，其在生态系统、宿主健康与疾病中的作用日益受到关注。从宏基因组数据中分析病毒组，不仅可以揭示病毒的多样性、进化关系，还能帮助我们理解病毒与宿主之间的相互作用机制，对于疾病防控、生态平衡维护等领域具有重要意义。
+
+[ViWrap](https://doi.org/10.1002/imt2.118)对近年来病毒组分析的主流方法进行汇总整理，整合了多种高效的分析流程与算法，较为完整地覆盖了该组学分析的上下游关键步骤，方便研究人员快速、深入地解读数据。借助对ViWrap的安装、部署、使用、理解，十分便于我们快速上手掌握病毒组分析的关键技术和方法，从而更高效地投入到相关领域的深入分析工作当中。
+
+
+> 名词解释：\<replacesymbol\>  
+> 在代码中出现的尖括号通常表示一些需要替换的通配符，如“\<username\>”意味着需要连通尖括号一起替换为使用者用户名。“\<password\>” 需要替换成密码。请读者注意领会变通，切忌直接复制粘贴代码进行操作。
+
+# 0.准备工作
+
+1. 本教程使用UOMC堡垒机教学环境，请确保可以正常访问。
+2. 准备工作目录`/data/<username>`：  
+  创建目录命令：`mkdir /data/<username>`  
+  进入目录命令：`cd /data/<username>`  
+3. 将conda/mamba的安装到工作目录中并完成配置。这是因为`$HOME`的配额有限，本流程所需的存储空间远高于配额限制，所以需要更改到配额充分的`/data`目录下。
+
+# 1.安装ViWrap
+根据ViWrap的安装指南，我们可以利用conda/mamba进行十分便捷的安装。  
+
+1. 克隆项目仓库
+```bash
+git clone https://github.com/AnantharamanLab/ViWrap
+```
+2. 进入仓库
+```bash
+cd ViWrap
+```
+
+3. 赋予可执行脚本权限
+```bash
+chmod +x ViWrap scripts/*.py
+```
+
+4. 将流程路径写入`PATH`环境变量并作为默认的启动配置项，以便快速调用。
+```bash
+echo "export PATH=`pwd`:\$PATH" >> ~/.bashrc
+```
+
+5. 启动配置项立即生效
+```bash
+source ~/.bashrc
+```
+或重新登陆服务器。
+
+
+# 2.部署ViWrap以及各个分析模块的虚拟环境
+
+2.1 主程序ViWrap的环境 
+
+官方版本在这个环节存在bug，在更新前请按以下命令部署：
+```bash
+conda create -c bioconda -c conda-forge -n ViWrap python=3.8 biopython=1.80 mamba=1.5.1 numpy=1.24.2 pandas=1.5.3 pyfastx=0.8.4 matplotlib=3.6.3 seaborn=0.12.2 diamond=2.0.15 hmmer=3.3.2 pyparsing=2.4.7
+```
+
+2.2 ViWrap各个模块的环境部署
+
+首先启动ViWrap虚拟环境
+```bash
+mamba activate ViWrap
+```
+
+然后利用ViWrap脚本自动安装所需模块的虚拟环境：
+```bash
+ViWrap set_up_env --conda_env_dir /data/<username>/miniforge3/envs
+```
+如果在自己的电脑上安装，只需将`/data/<username>/miniforge3/envs` 替换为实际的虚拟环境根目录。
+
+# 3.分析所需数据库的下载与安装
+
+```bash
+ViWrap download --db_dir /data/<username>/ViWrap_db  --conda_env_dir /data/<username>/miniforge3/envs
+```
+该过程需要从互联网下载各个模块分析所需的比对数据库，十分耗时。对于需要在自己单位或个人电脑上部署的读者，可以参考上述命令。
+
+由于我们已经实现下载好了所需文件，可以直接设置数据库位置`--db_dir /data/example/ViWrap_db`.
+
+
+
+# 4.运行测试任务
+
+下面我们实际运行ViWrap流程以验证安装是否正常
+
+```bash
+cd ViWrap/example_data
+
+ViWrap run  --input_metagenome test_metaG.fasta \
+            --input_reads reads_1.fastq.gz,reads_2.fastq.gz \
+            --out_dir  test_metaG_ViWrap_out \
+            --db_dir /data/example/ViWrap_db \
+            --identify_method vb-vs \
+            --conda_env_dir /data/<username>/miniforge3/envs \
+            --threads 20 \
+            --input_length_limit 5000
+```
+
+如果先前安装虚拟环境需要问题，这里也可以直接使用我们预先部署好的虚拟环境，指定`--conda_env_dir /data/example/miniforge3/envs`.
