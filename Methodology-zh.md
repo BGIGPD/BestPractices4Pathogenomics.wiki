@@ -51,7 +51,7 @@ ssh uomc-worker01.genomics.cn
 3. [推荐但安装比较复杂] Windows Subsystem for Linux (WSL)：Windows 10 的一项功能，允许你在 Windows 机器上直接运行 Linux 发行版。
 
 ## 1.2 我现在在哪里？
-![alt text](assets/whereami.png)
+![alt text](images/whereami.png)
 
 ## 1.3 了解 Linux 文件系统
 
@@ -88,7 +88,7 @@ $ tree -L 1 /
 
 > 目之所及，皆为文件
 
-![alt text](assets/FileTree.png)
+![alt text](images/FileTree.png)
 
 ### 1.4 文件类型
 
@@ -137,7 +137,7 @@ $ tree -L 1 /
 
 ### 1.6 文件权限
 
-![alt text](assets/FilePermission.png)
+![alt text](images/FilePermission.png)
 
 符号表示法使用字符来表示权限：
 - 读权限（r）：用字符 `r` 表示    (4 或 100)。
