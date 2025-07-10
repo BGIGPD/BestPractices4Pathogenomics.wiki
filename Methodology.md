@@ -1,5 +1,6 @@
 # Introduction
 
+[中文版教程](Methodology-zh.md)
 
 # How this course work?
 
