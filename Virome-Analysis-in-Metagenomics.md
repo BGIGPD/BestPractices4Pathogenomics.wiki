@@ -98,4 +98,30 @@ ViWrap run  --input_metagenome test_metaG.fasta \
             --input_length_limit 5000
 ```
 
-如果先前安装虚拟环境需要问题，这里也可以直接使用我们预先部署好的虚拟环境，指定`--conda_env_dir /data/example/miniforge3/envs`.
+
+# FAQ
+
+### 虚拟环境安装不成功如何测试流程？  
+如果先前安装虚拟环境需要问题，这里也可以直接使用我们预先部署好的虚拟环境，指定`--conda_env_dir /data/example/miniforge3/envs`:
+```bash
+ViWrap run  --input_metagenome test_metaG.fasta \
+            --input_reads reads_1.fastq.gz,reads_2.fastq.gz \
+            --out_dir  test_metaG_ViWrap_out \
+            --db_dir /data/example/ViWrap_db \
+            --identify_method vb-vs \
+            --conda_env_dir /data/example/miniforge3/envs \
+            --threads 20 \
+            --input_length_limit 5000
+```
+
+### 运行报错：`FileNotFoundError: [Errno 2] No such file or directory: 'test_metaG_ViWrap_out/00_VIBRANT_VirSorter_test_metaG/VirSorter_test_metaG/pass/final-viral-score.tsv'`
+
+通常这是由于VirSorter没有成功配置数据库所致，先尝试重新配置：
+```bash
+conda run -p /data/example/miniforge3/envs/ViWrap-vs2 virsorter config --init-source --db-dir=/data/example/ViWrap_db/VirSorter2_db
+```
+
+若仍报相同错误，则需检查所用虚拟环境是否正确安装。可以尝试手动安装虚拟环境：
+```bash
+
+```
