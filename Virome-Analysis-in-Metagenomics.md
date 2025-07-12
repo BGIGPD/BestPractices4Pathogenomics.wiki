@@ -108,3 +108,17 @@ ViWrap run  --input_metagenome test_metaG.fasta \
 ```
 
 如果先前安装虚拟环境需要问题，这里也可以直接使用我们预先部署好的虚拟环境，指定`--conda_env_dir /data/example/miniforge3/envs`.
+
+
+为了防止电脑休眠导致运行到一半的程序中断，可以尝试使用`nohup`将命令安全地挂到后台运行：
+
+```bash
+nohup ViWrap run  --input_metagenome test_metaG.fasta \
+            --input_reads reads_1.fastq.gz,reads_2.fastq.gz \
+            --out_dir  test_metaG_ViWrap_out \
+            --db_dir /data/example/ViWrap_db \
+            --identify_method vb-vs \
+            --conda_env_dir /data/example/miniforge3/envs \
+            --threads 20 \
+            --input_length_limit 5000 &
+```
