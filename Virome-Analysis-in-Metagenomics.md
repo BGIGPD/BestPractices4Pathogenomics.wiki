@@ -24,6 +24,12 @@
 ```bash
 git clone https://github.com/BGIGPD/ViWrap.git
 ```
+如果无法访问github.com，可以使用国内网站gitee.com
+
+```bash
+git clone https://gitee.com/bgigpd/ViWrap.git
+```
+
 由于官方版本在安装部署过程中存在一些bug，且尚未审阅通过我的修复版本，建议临时使用上述仓库使用。
 
 2. 进入仓库
