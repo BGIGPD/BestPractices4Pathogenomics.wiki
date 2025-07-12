@@ -88,7 +88,40 @@ ViWrap download --db_dir /data/<username>/ViWrap_db  --conda_env_dir /data/<user
 
 由于我们已经实现下载好了所需文件，可以直接设置数据库位置`--db_dir /data/example/ViWrap_db`.
 
+特别说明，如果需要从头下载数据库，难免遇到网络不稳定导致中断的情况。建议使用我debug之后的版本，可以实现对已下载数据库的跳过功能，避免重复下载。
+[https://github.com/BGIGPD/ViWrap](https://github.com/BGIGPD/ViWrap)。
+- 对于已经下载完毕的压缩包，可以直接解压，不会重新下载。注意，建议将压缩包权限改为只读防止被脚本自动删除。待验证安装成功后再手动删除即可。
+- 对于已经存在的*_db目录，会认为已经完成，跳过下载安装。
+对于想重新下载的数据库（比如中断后数据不完整的目录），只需将对应*_db文件夹删除，然后重新运行`ViWrap download `，会对下载完成度情况进行判别。
 
+部分包手动下载指南：
+```bash
+cd ViWrap_db
+# VIBRANT
+conda run -n ViWrap-VIBRANT download-db.sh /path/to/VIBRANT_db
+# geNomad
+conda run -n ViWrap-geNomad genomad download-database ./
+
+# checkV
+conda run -n ViWrap-CheckV checkv download_database ./  > /dev/null 2>&1
+mv ./checkv-db-v* ./CheckV_db
+conda run -n ViWrap-CheckV export CHECKVDB=$PWD/CheckV_db
+
+#iPhoP 数据库非常大，建议用aria2断点续传的方式下载
+aria2c -x 4 -s 4 https://portal.nersc.gov/cfs/m342/iphop/db/iPHoP.latest_rw.tar.gz
+mkdir iPHoP_db
+tar xzf iPHoP.latest_rw.tar.gz  --directory iPHoP_db
+mv iPHoP_db/*_pub_rw/* iPHoP_db
+rmdir iPHoP_db/*_pub_rw/
+
+# GTDB-tk 约 120GB
+aria2c -x 4 -s 4 ftp://download.nmdc.cn/tools/meta/gtdb/gtdbtk_r214_data.tar.gz 
+mkdir -p GTDB_db
+tar xzf  gtdbtk_r214_data.tar.gz  --directory GTDB_db
+mv GTDB_db/release214 GTDB_db/GTDB_db
+conda env config vars set GTDBTK_DATA_PATH=$PWD/GTDB_db/GTDB_db -n ViWrap-GTDBTk
+```
+其他数据库较小可以利用ViWrap脚本直接下载。
 
 # 4.运行测试任务
 
