@@ -24,6 +24,12 @@
 ```bash
 git clone https://github.com/BGIGPD/ViWrap.git
 ```
+如果无法访问github.com，可以使用国内网站gitee.com
+
+```bash
+git clone https://gitee.com/bgigpd/ViWrap.git
+```
+
 由于官方版本在安装部署过程中存在一些bug，且尚未审阅通过我的修复版本，建议临时使用上述仓库使用。
 
 2. 进入仓库
@@ -54,6 +60,9 @@ source ~/.bashrc
 
 官方版本在这个环节存在bug，在更新前请按以下命令部署：
 ```bash
+mamba create -c bioconda -c conda-forge -n ViWrap python=3.8 biopython=1.80 numpy=1.24.2 pandas=1.5.3 pyfastx=0.8.4 matplotlib=3.6.3 seaborn=0.12.2 diamond=2.0.15 hmmer=3.3.2 pyparsing=2.4.7
+
+# 如果安装的是mamba
 conda create -c bioconda -c conda-forge -n ViWrap python=3.8 biopython=1.80 mamba=1.5.1 numpy=1.24.2 pandas=1.5.3 pyfastx=0.8.4 matplotlib=3.6.3 seaborn=0.12.2 diamond=2.0.15 hmmer=3.3.2 pyparsing=2.4.7
 ```
 
@@ -79,7 +88,40 @@ ViWrap download --db_dir /data/<username>/ViWrap_db  --conda_env_dir /data/<user
 
 由于我们已经实现下载好了所需文件，可以直接设置数据库位置`--db_dir /data/example/ViWrap_db`.
 
+特别说明，如果需要从头下载数据库，难免遇到网络不稳定导致中断的情况。建议使用我debug之后的版本，可以实现对已下载数据库的跳过功能，避免重复下载。
+[https://github.com/BGIGPD/ViWrap](https://github.com/BGIGPD/ViWrap)。
+- 对于已经下载完毕的压缩包，可以直接解压，不会重新下载。注意，建议将压缩包权限改为只读防止被脚本自动删除。待验证安装成功后再手动删除即可。
+- 对于已经存在的*_db目录，会认为已经完成，跳过下载安装。
+对于想重新下载的数据库（比如中断后数据不完整的目录），只需将对应*_db文件夹删除，然后重新运行`ViWrap download `，会对下载完成度情况进行判别。
 
+部分包手动下载指南：
+```bash
+cd ViWrap_db
+# VIBRANT
+conda run -n ViWrap-VIBRANT download-db.sh /path/to/VIBRANT_db
+# geNomad
+conda run -n ViWrap-geNomad genomad download-database ./
+
+# checkV
+conda run -n ViWrap-CheckV checkv download_database ./  > /dev/null 2>&1
+mv ./checkv-db-v* ./CheckV_db
+conda run -n ViWrap-CheckV export CHECKVDB=$PWD/CheckV_db
+
+#iPhoP 数据库非常大，建议用aria2断点续传的方式下载
+aria2c -x 4 -s 4 https://portal.nersc.gov/cfs/m342/iphop/db/iPHoP.latest_rw.tar.gz
+mkdir iPHoP_db
+tar xzf iPHoP.latest_rw.tar.gz  --directory iPHoP_db
+mv iPHoP_db/*_pub_rw/* iPHoP_db
+rmdir iPHoP_db/*_pub_rw/
+
+# GTDB-tk 约 120GB
+aria2c -x 4 -s 4 ftp://download.nmdc.cn/tools/meta/gtdb/gtdbtk_r214_data.tar.gz 
+mkdir -p GTDB_db
+tar xzf  gtdbtk_r214_data.tar.gz  --directory GTDB_db
+mv GTDB_db/release214 GTDB_db/GTDB_db
+conda env config vars set GTDBTK_DATA_PATH=$PWD/GTDB_db/GTDB_db -n ViWrap-GTDBTk
+```
+其他数据库较小可以利用ViWrap脚本直接下载。
 
 # 4.运行测试任务
 
@@ -98,6 +140,40 @@ ViWrap run  --input_metagenome test_metaG.fasta \
             --input_length_limit 5000
 ```
 
+如果先前安装虚拟环境需要问题，这里也可以直接使用我们预先部署好的虚拟环境，指定`--conda_env_dir /data/example/miniforge3/envs`.
+
+
+为了防止电脑休眠导致运行到一半的程序中断，可以尝试使用`nohup`将命令安全地挂到后台运行：
+
+```bash
+nohup ViWrap run  --input_metagenome test_metaG.fasta \
+            --input_reads reads_1.fastq.gz,reads_2.fastq.gz \
+            --out_dir  test_metaG_ViWrap_out \
+            --db_dir /data/example/ViWrap_db \
+            --identify_method vb-vs \
+            --conda_env_dir /data/example/miniforge3/envs \
+            --threads 20 \
+            --input_length_limit 5000 &
+```
+
+# 5.结果解读
+
+ViWrap的输出目录结构如下：
+```
+├── 00_VIBRANT_VirSorter_test_metaG
+├── 01_Mapping_result_outdir
+├── 02_vRhyme_outdir
+├── 03_vConTACT2_outdir
+├── 04_Nlinked_viral_gn_dir
+├── 05_CheckV_outdir
+├── 06_dRep_outdir
+├── 07_iPHoP_outdir
+├── 08_ViWrap_summary_outdir
+├── 09_Virus_statistics_visualization
+└── ViWrap_run.log
+```
+
+主要结果解读可参考文档[`ViWrap_example/results_check.Rmd`](https://github.com/BGIGPD/BestPractices4Pathogenomics/blob/2025/ViWrap_example/results_check.Rmd)
 
 # FAQ
 
@@ -105,14 +181,6 @@ ViWrap run  --input_metagenome test_metaG.fasta \
 如果先前安装虚拟环境需要问题，这里也可以直接使用我们预先部署好的虚拟环境，指定`--conda_env_dir /data/example/miniforge3/envs`:
 ```bash
 ViWrap run  --input_metagenome test_metaG.fasta \
-            --input_reads reads_1.fastq.gz,reads_2.fastq.gz \
-            --out_dir  test_metaG_ViWrap_out \
-            --db_dir /data/example/ViWrap_db \
-            --identify_method vb-vs \
-            --conda_env_dir /data/example/miniforge3/envs \
-            --threads 20 \
-            --input_length_limit 5000
-```
 
 ### 运行报错：`FileNotFoundError: [Errno 2] No such file or directory: 'test_metaG_ViWrap_out/00_VIBRANT_VirSorter_test_metaG/VirSorter_test_metaG/pass/final-viral-score.tsv'`
 
@@ -121,7 +189,4 @@ ViWrap run  --input_metagenome test_metaG.fasta \
 conda run -p /data/example/miniforge3/envs/ViWrap-vs2 virsorter config --init-source --db-dir=/data/example/ViWrap_db/VirSorter2_db
 ```
 
-若仍报相同错误，则需检查所用虚拟环境是否正确安装。可以尝试手动安装虚拟环境：
-```bash
-
-```
+若仍报相同错误，则需检查所用虚拟环境是否正确安装。
